@@ -116,13 +116,41 @@
   </div>
 </div>
 
-<!-- ============ MANIFESTO ============ -->
-<section class="manifesto" id="manifesto">
-  <div class="manifesto__tags">
-    <div class="mtag reveal"><b>01</b><span>Toque</span><small>Osteopatia &amp; terapias manuais</small></div>
-    <div class="mtag reveal"><b>02</b><span>Movimento</span><small>Pilates &amp; fisioterapia</small></div>
+<!-- ============ A BALANÇA DO DUO (manifesto) ============ -->
+<section class="balance" id="manifesto">
+  <div class="balance__sticky">
+    <div class="balance__top">
+      <p class="eyebrow"><span class="dot"></span> Por que DUO?</p>
+      <ol class="balance__steps" aria-hidden="true"><li class="is-on"><span>01</span></li><li><span>02</span></li><li><span>03</span></li></ol>
+    </div>
+
+    <div class="scale" id="scale" aria-hidden="true">
+      <div class="scale__beam" id="beam">
+        <div class="weight weight--a" id="wA"><div class="weight__orb"><img src="assets/img/eom.jpg" alt=""></div><span>Toque</span></div>
+        <div class="weight weight--b" id="wB"><div class="weight__orb"><img src="assets/img/reformer-pb.jpg" alt=""></div><span>Movimento</span></div>
+      </div>
+      <span class="scale__pivot"></span>
+      <span class="scale__stand"></span>
+      <span class="scale__floor"></span>
+      <span class="scale__duo" id="scaleDuo">DUO</span>
+    </div>
+
+    <div class="balance__copy" aria-live="polite">
+      <div class="bcopy is-on">
+        <h2 class="balance__title">Só o toque <em>alivia.</em></h2>
+        <p>A osteopatia encontra e trata a causa da dor. Mas, sem fortalecer, o corpo tende a voltar ao velho padrão.</p>
+      </div>
+      <div class="bcopy">
+        <h2 class="balance__title">Só o movimento <em>fortalece.</em></h2>
+        <p>O Pilates constrói força e consciência. Mas exercitar um corpo travado pode sobrecarregar justamente o que já dói.</p>
+      </div>
+      <div class="bcopy">
+        <h2 class="balance__title">Juntos, <em>equilibram.</em></h2>
+        <p>Primeiro as mãos encontram a causa. Depois o movimento sustenta o resultado. É isso que chamamos de DUO.</p>
+      </div>
+    </div>
+    <p class="balance__hint">Role para equilibrar</p>
   </div>
-  <p class="manifesto__text" id="manifestoText">Primeiro, mãos treinadas escutam o seu corpo e encontram a causa da dor. Depois, o movimento consciente do Pilates fortalece, alinha e sustenta o resultado. Um sem o outro alivia. Os dois juntos transformam. É isso que chamamos de DUO.</p>
 </section>
 
 <!-- ============ ENCONTRE SEU DUO ============ -->
@@ -160,51 +188,24 @@
   </div>
 </section>
 
-<!-- ============ CUIDADOS (lista com imagem que segue o cursor) ============ -->
+<!-- ============ CUIDADOS: TOQUE & MOVIMENTO (painéis) ============ -->
 <section class="care" id="cuidados">
-  <header class="section-head section-head--split">
-    <div>
-      <p class="eyebrow reveal"><span class="dot"></span> Cuidados</p>
-      <h2 class="h2 reveal">Oito caminhos,<br><em>um só cuidado.</em></h2>
+  <header class="care__head">
+    <p class="eyebrow reveal"><span class="dot"></span> Cuidados</p>
+    <div class="family reveal" role="tablist" aria-label="Família de cuidados">
+      <button class="family__btn is-on" role="tab" aria-selected="true" data-family="toque"><small>Osteopatia & terapias</small><span>Toque</span></button>
+      <span class="family__amp" aria-hidden="true">&amp;</span>
+      <button class="family__btn" role="tab" aria-selected="false" data-family="movimento"><small>Pilates & exercícios</small><span>Movimento</span></button>
     </div>
-    <p class="section-lead reveal">Passe o cursor (ou toque) em cada cuidado para conhecer. Todos podem ser combinados num plano feito para você depois da avaliação.</p>
+    <p class="section-lead reveal">Oito cuidados, duas famílias. Escolha uma e passe o cursor (ou toque) nos painéis para conhecer cada um.</p>
   </header>
 
-  <ol class="care__list" id="careList">
-    <li class="care__item" data-img="assets/img/pilates-aparelhos.jpg">
-      <button class="care__row" aria-expanded="false"><span class="care__n">01</span><span class="care__name">Pilates em aparelhos</span><span class="care__tag">Reformer · Cadillac · Chair · Barrel</span><span class="care__plus" aria-hidden="true"></span></button>
-      <div class="care__body"><div><img src="assets/img/pilates-aparelhos.jpg" alt="Aluna praticando Pilates no Reformer" loading="lazy"><p>Aulas com acompanhamento próximo, exercícios ajustados ao seu corpo e progressão segura. Força, flexibilidade e consciência corporal com os aparelhos clássicos do método.</p><button class="link-cta" data-open-form data-interest="Pilates em aparelhos">Agendar aula experimental →</button></div></div>
-    </li>
-    <li class="care__item" data-img="assets/img/osteopatia.jpg">
-      <button class="care__row" aria-expanded="false"><span class="care__n">02</span><span class="care__name">Osteopatia</span><span class="care__tag">Formação EOM · escola espanhola</span><span class="care__plus" aria-hidden="true"></span></button>
-      <div class="care__body"><div><img src="assets/img/osteopatia.jpg" alt="Osteopata realizando técnica manual" loading="lazy"><p>Técnicas manuais precisas que buscam tratar a causa das dores e desequilíbrios do corpo — e não apenas os sintomas. Indicada para dores na coluna, articulações, cefaleias tensionais e mais.</p><button class="link-cta" data-open-form data-interest="Osteopatia">Agendar avaliação →</button></div></div>
-    </li>
-    <li class="care__item" data-img="assets/img/fisioterapia.jpg">
-      <button class="care__row" aria-expanded="false"><span class="care__n">03</span><span class="care__name">Fisioterapia</span><span class="care__tag">Reabilitação · prevenção</span><span class="care__plus" aria-hidden="true"></span></button>
-      <div class="care__body"><div><img src="assets/img/fisioterapia.jpg" alt="Fisioterapeuta avaliando o joelho de um paciente" loading="lazy"><p>Avaliação completa e um plano de reabilitação para lesões, pós-operatório e dores crônicas, integrado ao Pilates para você voltar a se mover com confiança.</p><button class="link-cta" data-open-form data-interest="Fisioterapia">Agendar avaliação →</button></div></div>
-    </li>
-    <li class="care__item" data-img="assets/img/ventosa.jpg">
-      <button class="care__row" aria-expanded="false"><span class="care__n">04</span><span class="care__name">Terapia anti-dor</span><span class="care__tag">Crochetagem · Ventosaterapia</span><span class="care__plus" aria-hidden="true"></span></button>
-      <div class="care__body"><div><img src="assets/img/ventosa.jpg" alt="Sessão de ventosaterapia nas costas" loading="lazy"><p>Recursos que liberam aderências e tensões musculares: a crochetagem atua nos tecidos com um gancho específico; a ventosaterapia melhora a circulação e alivia pontos de dor.</p><button class="link-cta" data-open-form data-interest="Terapia anti-dor">Quero aliviar a dor →</button></div></div>
-    </li>
-    <li class="care__item" data-img="assets/img/gestante.jpg">
-      <button class="care__row" aria-expanded="false"><span class="care__n">05</span><span class="care__name">Pilates para gestantes</span><span class="care__tag">Com liberação do obstetra</span><span class="care__plus" aria-hidden="true"></span></button>
-      <div class="care__body"><div><img src="assets/img/gestante.jpg" alt="Gestante em postura de respiração" loading="lazy"><p>Fortalece abdômen e assoalho pélvico, diminui dores na coluna e nas articulações, melhora a postura, trabalha a respiração e ajuda a preparar o corpo para o parto.</p><button class="link-cta" data-open-form data-interest="Pilates para gestantes">Falar sobre minha gestação →</button></div></div>
-    </li>
-    <li class="care__item" data-img="assets/img/sessenta.jpg">
-      <button class="care__row" aria-expanded="false"><span class="care__n">06</span><span class="care__name">Pilates 60+</span><span class="care__tag">Equilíbrio · autonomia</span><span class="care__plus" aria-hidden="true"></span></button>
-      <div class="care__body"><div><img src="assets/img/sessenta.jpg" alt="Senhora se alongando na praia" loading="lazy"><p>Prática segura e adaptada que promove mobilidade e flexibilidade, melhora o equilíbrio, a coordenação e a consciência corporal — mais qualidade de vida e independência.</p><button class="link-cta" data-open-form data-interest="Pilates 60+">Agendar aula experimental →</button></div></div>
-    </li>
-    <li class="care__item" data-img="assets/img/lpf.jpg">
-      <button class="care__row" aria-expanded="false"><span class="care__n">07</span><span class="care__name">LPF</span><span class="care__tag">Low Pressure Fitness · hipopressivo</span><span class="care__plus" aria-hidden="true"></span></button>
-      <div class="care__body"><div><img src="assets/img/lpf.jpg" alt="Mulher sentada em postura de respiração" loading="lazy"><p>Técnica postural e respiratória que reduz a pressão abdominal, tonifica a cintura e o core e fortalece o assoalho pélvico. Muito procurada no pós-parto.</p><button class="link-cta" data-open-form data-interest="LPF">Quero conhecer o LPF →</button></div></div>
-    </li>
-    <li class="care__item" data-img="assets/img/massagem.jpg">
-      <button class="care__row" aria-expanded="false"><span class="care__n">08</span><span class="care__name">Massagem terapêutica</span><span class="care__tag">Relaxamento · controle da ansiedade</span><span class="care__plus" aria-hidden="true"></span></button>
-      <div class="care__body"><div><img src="assets/img/massagem.jpg" alt="Massagem terapêutica nas costas" loading="lazy"><p>Ajuda a relaxar o corpo, reduzir a tensão muscular e promover uma sensação profunda de calma e equilíbrio. Um ótimo jeito de começar bem a semana.</p><button class="link-cta" data-open-form data-interest="Massagem terapêutica">Reservar minha massagem →</button></div></div>
-    </li>
-  </ol>
-  <div class="care__cursor" id="careCursor" aria-hidden="true"><img src="assets/img/pilates-aparelhos.jpg" alt=""></div>
+  <div class="panels" id="panels">
+    <article class="panel is-active" tabindex="0"></article>
+    <article class="panel" tabindex="0"></article>
+    <article class="panel" tabindex="0"></article>
+    <article class="panel" tabindex="0"></article>
+  </div>
 </section>
 
 <!-- ============ ESTÚDIO (hotspots) ============ -->

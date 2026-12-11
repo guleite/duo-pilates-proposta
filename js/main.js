@@ -79,18 +79,44 @@
     vs.tby = lerp(0, 30, p);
   };
 
-  /* ---------- Manifesto: palavras que acendem ---------- */
-  const mText = $('#manifestoText');
-  const keys = ['causa', 'movimento', 'transformam.', 'DUO.'];
-  mText.innerHTML = mText.textContent.trim().split(/\s+/).map(w =>
-    `<span class="w${keys.includes(w) ? ' key' : ''}">${w}</span>`).join(' ');
-  const words = $$('.w', mText);
-  const manifestoScroll = () => {
-    const r = mText.getBoundingClientRect();
-    const vh = window.innerHeight;
-    const p = clamp((vh * 0.85 - r.top) / (r.height + vh * 0.35), 0, 1);
-    const n = Math.round(p * words.length);
-    words.forEach((w, i) => w.classList.toggle('on', i < n));
+  /* ---------- A balança do DUO ---------- */
+  const balance = $('#manifesto'), bSticky = $('.balance__sticky'), bCopies = $$('.bcopy'), bSteps = $$('.balance__steps li');
+  const BEATS = [
+    { tilt: -10, sa: 1.12, sb: .62, fa: 1, fb: .2, oa: 1, ob: .45, eq: 0 },
+    { tilt: 10, sa: .62, sb: 1.12, fa: .2, fb: 1, oa: .45, ob: 1, eq: 0 },
+    { tilt: 0, sa: 1, sb: 1, fa: 1, fb: 1, oa: 1, ob: 1, eq: 1 }
+  ];
+  const bal = { ...BEATS[0] }, balT = { ...BEATS[0] };
+  let beat = 0;
+  const balanceScroll = () => {
+    const r = balance.getBoundingClientRect();
+    const total = balance.offsetHeight - window.innerHeight;
+    const p = clamp(-r.top / total, 0, 1);
+    const b = p < .33 ? 0 : p < .66 ? 1 : 2;
+    Object.assign(balT, BEATS[b]);
+    balance.classList.toggle('is-end', p > .95);
+    if (b !== beat) {
+      beat = b;
+      bCopies.forEach((c, i) => c.classList.toggle('is-on', i === b));
+    }
+    bSteps.forEach((s, i) => s.classList.toggle('is-on', i <= b));
+  };
+  let tiltV = 0;
+  const renderBalance = k => {
+    let moving = false;
+    // inclinação com mola amortecida: a balança oscila um pouco antes de parar
+    tiltV = (tiltV + (balT.tilt - bal.tilt) * (reduce ? 1 : 0.045)) * (reduce ? 0 : 0.86);
+    bal.tilt = reduce ? balT.tilt : bal.tilt + tiltV;
+    if (Math.abs(tiltV) > .002 || Math.abs(balT.tilt - bal.tilt) > .01) moving = true;
+    for (const key of ['sa', 'sb', 'fa', 'fb', 'oa', 'ob', 'eq']) {
+      const d = balT[key] - bal[key];
+      if (Math.abs(d) > .001) { bal[key] += d * k; moving = true; }
+    }
+    if (!moving && renderBalance.done) return;
+    renderBalance.done = !moving;
+    const st = bSticky.style;
+    st.setProperty('--tilt', `${bal.tilt.toFixed(2)}deg`);
+    ['sa', 'sb', 'fa', 'fb', 'oa', 'ob', 'eq'].forEach(key => st.setProperty(`--${key}`, bal[key].toFixed(3)));
   };
 
   /* ---------- Encontre seu Duo ---------- */
@@ -134,26 +160,62 @@
     setTimeout(() => { fillDuo(DUOS[btn.dataset.need]); stage.classList.remove('is-swapping'); }, 420);
   }));
 
-  /* ---------- Cuidados: acordeão + imagem que segue o cursor ---------- */
-  const cursor = $('#careCursor'), cursorImg = $('img', cursor);
-  const cs = { x: 0, y: 0, tx: 0, ty: 0, on: false };
-  $$('.care__item').forEach(item => {
-    const row = $('.care__row', item);
-    row.addEventListener('click', () => {
-      const open = !item.classList.contains('is-open');
-      $$('.care__item.is-open').forEach(i => { if (i !== item) { i.classList.remove('is-open'); $('.care__row', i).setAttribute('aria-expanded', 'false'); } });
-      item.classList.toggle('is-open', open);
-      row.setAttribute('aria-expanded', open);
-    });
-    if (finePointer) {
-      row.addEventListener('mouseenter', () => {
-        if (cursorImg.getAttribute('src') !== item.dataset.img) cursorImg.src = item.dataset.img;
-        cursor.classList.add('is-on'); cs.on = true;
-      });
-      row.addEventListener('mouseleave', () => { cursor.classList.remove('is-on'); cs.on = false; });
-    }
+  /* ---------- Cuidados: Toque & Movimento ---------- */
+  const CARE = {
+    toque: [
+      { n: '01', name: 'Osteopatia', tag: 'Formação EOM · escola espanhola', img: 'assets/img/osteopatia.jpg', alt: 'Osteopata realizando técnica manual',
+        text: 'Técnicas manuais precisas que tratam a causa das dores e desequilíbrios, e não apenas os sintomas. Coluna, articulações, cefaleias tensionais e mais.', cta: 'Agendar avaliação', interest: 'Osteopatia' },
+      { n: '02', name: 'Fisioterapia', tag: 'Reabilitação · prevenção', img: 'assets/img/fisioterapia.jpg', alt: 'Fisioterapeuta avaliando o joelho de um paciente',
+        text: 'Avaliação completa e plano de reabilitação para lesões, pós-operatório e dores crônicas, integrado ao Pilates para você voltar a se mover com confiança.', cta: 'Agendar avaliação', interest: 'Fisioterapia' },
+      { n: '03', name: 'Terapia anti-dor', tag: 'Crochetagem · Ventosaterapia', img: 'assets/img/ventosa.jpg', alt: 'Sessão de ventosaterapia nas costas',
+        text: 'A crochetagem libera aderências com um gancho específico; a ventosaterapia melhora a circulação e alivia pontos de tensão muscular.', cta: 'Quero aliviar a dor', interest: 'Terapia anti-dor' },
+      { n: '04', name: 'Massagem terapêutica', tag: 'Relaxamento · ansiedade', img: 'assets/img/massagem.jpg', alt: 'Massagem terapêutica nas costas',
+        text: 'Relaxa o corpo, reduz a tensão muscular e traz uma sensação profunda de calma. Um ótimo jeito de começar bem a semana.', cta: 'Reservar minha massagem', interest: 'Massagem terapêutica' }
+    ],
+    movimento: [
+      { n: '05', name: 'Pilates em aparelhos', tag: 'Reformer · Cadillac · Chair · Barrel', img: 'assets/img/pilates-aparelhos.jpg', alt: 'Aluna praticando Pilates no Cadillac',
+        text: 'Aulas com acompanhamento próximo, exercícios ajustados ao seu corpo e progressão segura: força, flexibilidade e consciência corporal.', cta: 'Agendar aula experimental', interest: 'Pilates em aparelhos' },
+      { n: '06', name: 'Pilates para gestantes', tag: 'Com liberação do obstetra', img: 'assets/img/gestante.jpg', alt: 'Gestante em postura de respiração',
+        text: 'Fortalece abdômen e assoalho pélvico, diminui dores na coluna, melhora a postura, trabalha a respiração e prepara o corpo para o parto.', cta: 'Falar sobre minha gestação', interest: 'Pilates para gestantes' },
+      { n: '07', name: 'Pilates 60+', tag: 'Equilíbrio · autonomia', img: 'assets/img/sessenta.jpg', alt: 'Senhora se alongando na praia',
+        text: 'Prática segura e adaptada que melhora mobilidade, equilíbrio, coordenação e consciência corporal: mais qualidade de vida e independência.', cta: 'Agendar aula experimental', interest: 'Pilates 60+' },
+      { n: '08', name: 'LPF', tag: 'Low Pressure Fitness · hipopressivo', img: 'assets/img/lpf.jpg', alt: 'Mulher sentada em postura de respiração',
+        text: 'Técnica postural e respiratória que reduz a pressão abdominal, ativa o core e fortalece o assoalho pélvico. Muito procurada no pós-parto.', cta: 'Quero conhecer o LPF', interest: 'LPF' }
+    ]
+  };
+  const panels = $$('.panel');
+  const fillPanel = (el, d) => {
+    el.innerHTML = `<img src="${d.img}" alt="${d.alt}" loading="lazy"><span class="panel__n">${d.n}</span><span class="panel__v">${d.name}</span>
+      <div class="panel__info"><span class="panel__tag">${d.tag}</span><h3 class="panel__name">${d.name}</h3><p>${d.text}</p>
+      <button class="link-cta" data-open-form data-interest="${d.interest}">${d.cta} →</button></div>`;
+  };
+  const activate = el => {
+    if (el.classList.contains('is-active')) return;
+    panels.forEach(p => p.classList.toggle('is-active', p === el));
+  };
+  let family = 'toque', flipping = false;
+  CARE.toque.forEach((d, i) => fillPanel(panels[i], d));
+  Object.values(CARE).flat().forEach(d => { new Image().src = d.img; });
+  panels.forEach(p => {
+    p.addEventListener('click', e => { if (!e.target.closest('[data-open-form]')) activate(p); });
+    p.addEventListener('focus', () => activate(p));
+    if (finePointer) p.addEventListener('mouseenter', () => activate(p));
   });
-  if (finePointer) window.addEventListener('mousemove', e => { cs.tx = e.clientX; cs.ty = e.clientY; });
+  $$('.family__btn').forEach(btn => btn.addEventListener('click', () => {
+    const f = btn.dataset.family;
+    if (f === family || flipping) return;
+    family = f; flipping = true;
+    $$('.family__btn').forEach(b => { const on = b === btn; b.classList.toggle('is-on', on); b.setAttribute('aria-selected', on); });
+    panels.forEach((p, i) => {
+      setTimeout(() => p.classList.add('is-flip'), i * 90);
+      setTimeout(() => {
+        fillPanel(p, CARE[f][i]);
+        p.classList.toggle('is-active', i === 0);
+        p.classList.remove('is-flip');
+        if (i === panels.length - 1) setTimeout(() => { flipping = false; }, 450);
+      }, i * 90 + 450);
+    });
+  }));
 
   /* ---------- Estúdio: hotspots ---------- */
   const SPOTS = [
@@ -235,7 +297,7 @@
   });
 
   /* ---------- Loop ---------- */
-  const onScroll = () => { onHeader(); heroScroll(); manifestoScroll(); methodScroll(); if (!reduce) parallaxScroll(); };
+  const onScroll = () => { onHeader(); heroScroll(); balanceScroll(); methodScroll(); if (!reduce) parallaxScroll(); };
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll);
   onScroll();
@@ -244,13 +306,9 @@
     vs.ax = lerp(vs.ax, vs.tax, k); vs.bx = lerp(vs.bx, vs.tbx, k);
     vs.ay = lerp(vs.ay, vs.tay, k); vs.by = lerp(vs.by, vs.tby, k);
     renderVenn();
-    if (cs.on || cursor.classList.contains('is-on')) {
-      cs.x = lerp(cs.x || cs.tx, cs.tx, 0.16); cs.y = lerp(cs.y || cs.ty, cs.ty, 0.16);
-      cursor.style.transform = `translate3d(${cs.x - 150}px, ${cs.y - 150}px, 0) scale(${cs.on ? 1 : .3})`;
-    }
+    renderBalance(reduce ? 1 : 0.06);
     requestAnimationFrame(tick);
   };
-  cursor.style.left = '0'; cursor.style.top = '0';
   requestAnimationFrame(tick);
 
   /* =========================================================
