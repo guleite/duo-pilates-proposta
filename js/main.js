@@ -90,7 +90,7 @@
   let beat = 0;
   const balanceScroll = () => {
     const r = balance.getBoundingClientRect();
-    const total = balance.offsetHeight - window.innerHeight;
+    const total = balance.offsetHeight - parseFloat(getComputedStyle(balance).paddingBottom) - window.innerHeight;
     const p = clamp(-r.top / total, 0, 1);
     const b = p < .33 ? 0 : p < .66 ? 1 : 2;
     Object.assign(balT, BEATS[b]);
